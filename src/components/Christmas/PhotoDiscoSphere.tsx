@@ -309,11 +309,6 @@ const PhotoDiscoSphere = forwardRef<PhotoDiscoSphereHandle, PhotoDiscoSphereProp
       loaded: 0,
       total: 0,
     });
-    const [hoveredInfo, setHoveredInfo] = useState<{
-      memory: ChristmasMemory;
-      x: number;
-      y: number;
-    } | null>(null);
 
     // Choose balanced tile density based on viewport & performance mode
     const tileCount = useMemo(() => {
@@ -840,7 +835,6 @@ const PhotoDiscoSphere = forwardRef<PhotoDiscoSphereHandle, PhotoDiscoSphereProp
           lastPinchDist = dist;
           const cd = cameraDistanceRef.current;
           cd.target = Math.min(cd.max, Math.max(cd.min, cd.target + delta * 0.018));
-          setHoveredInfo(null);
           return;
         }
 
@@ -858,7 +852,6 @@ const PhotoDiscoSphere = forwardRef<PhotoDiscoSphereHandle, PhotoDiscoSphereProp
 
           if (dragMoved > 6) {
             hoveredTileIdx = null;
-            setHoveredInfo(null);
           }
           return;
         }
@@ -869,14 +862,8 @@ const PhotoDiscoSphere = forwardRef<PhotoDiscoSphereHandle, PhotoDiscoSphereProp
           hoveredTileIdx = hitIdx;
           if (hitIdx !== null) {
             domEl.style.cursor = 'pointer';
-            setHoveredInfo({
-              memory: tiles[hitIdx].memory,
-              x: e.clientX,
-              y: e.clientY,
-            });
           } else {
             domEl.style.cursor = 'grab';
-            setHoveredInfo(null);
           }
         }
       };
@@ -895,7 +882,6 @@ const PhotoDiscoSphere = forwardRef<PhotoDiscoSphereHandle, PhotoDiscoSphereProp
           const hitIdx = pickTile(e.clientX, e.clientY);
           if (hitIdx !== null) {
             hoveredTileIdx = null;
-            setHoveredInfo(null);
             onSelectRef.current(tiles[hitIdx].memory);
           }
         }
@@ -903,7 +889,6 @@ const PhotoDiscoSphere = forwardRef<PhotoDiscoSphereHandle, PhotoDiscoSphereProp
 
       const onPointerLeave = () => {
         hoveredTileIdx = null;
-        setHoveredInfo(null);
       };
 
       const onWheel = (e: WheelEvent) => {
@@ -1207,20 +1192,6 @@ const PhotoDiscoSphere = forwardRef<PhotoDiscoSphereHandle, PhotoDiscoSphereProp
         {isLoading && (
           <div className={styles.sphereLoadingPill}>
             Đang thắp sáng kỷ niệm... {loadingProgress.loaded}/{loadingProgress.total}
-          </div>
-        )}
-
-        {hoveredInfo && !paused && (
-          <div
-            className={styles.hoverTooltip}
-            style={{ left: hoveredInfo.x, top: hoveredInfo.y }}
-          >
-            <div className={styles.hoverTooltipCaption}>
-              {hoveredInfo.memory.caption || hoveredInfo.memory.alt || 'Kỷ niệm đáng nhớ'}
-            </div>
-            {hoveredInfo.memory.date && (
-              <div className={styles.hoverTooltipDate}>{hoveredInfo.memory.date}</div>
-            )}
           </div>
         )}
       </>
