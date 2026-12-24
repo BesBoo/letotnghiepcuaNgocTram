@@ -160,6 +160,7 @@ export default function ChristmasExperience({
 
       {stage === 'wonderland' && (
         <MemoryWonderland
+          guest={guest}
           memories={memories}
           muted={muted}
           reducedMotion={reducedMotion}

@@ -15,7 +15,9 @@ import ChristmasBackground from './ChristmasBackground';
 import SnowParticles from './SnowParticles';
 import PhotoDiscoSphere, { type PhotoDiscoSphereHandle } from './PhotoDiscoSphere';
 import MemoryViewer from './MemoryViewer';
+import WishModal from './WishModal';
 import { christmasAudio } from './ChristmasAudioController';
+import type { Guest } from '../../lib/supabase';
 import {
   CHRISTMAS_CONFIG,
   type ChristmasMemory,
@@ -23,6 +25,7 @@ import {
 import styles from './Christmas.module.css';
 
 interface MemoryWonderlandProps {
+  guest?: Guest;
   memories: ChristmasMemory[];
   muted: boolean;
   reducedMotion: boolean;
@@ -34,6 +37,7 @@ interface MemoryWonderlandProps {
 }
 
 export default function MemoryWonderland({
+  guest,
   memories,
   muted,
   reducedMotion,
@@ -45,6 +49,7 @@ export default function MemoryWonderland({
 }: MemoryWonderlandProps) {
   const sphereRef = useRef<PhotoDiscoSphereHandle>(null);
   const [selectedMemory, setSelectedMemory] = useState<ChristmasMemory | null>(null);
+  const [wishOpen, setWishOpen] = useState(false);
   const [hintHidden, setHintHidden] = useState(false);
 
   // Fade gesture hint gently after 8s so the visual composition feels serene
@@ -189,7 +194,7 @@ export default function MemoryWonderland({
           <PhotoDiscoSphere
             ref={sphereRef}
             memories={memories}
-            paused={selectedMemory !== null}
+            paused={selectedMemory !== null || wishOpen}
             selectedMemoryId={selectedMemory?.id ?? null}
             reducedMotion={reducedMotion}
             lowPerf={lowPerf}
@@ -197,8 +202,22 @@ export default function MemoryWonderland({
           />
         </div>
 
-        {/* Footer & Gesture Hints */}
+        {/* Footer, Wish CTA & Gesture Hints */}
         <footer className={styles.wonderlandFooter}>
+          <div className={styles.wishTriggerWrap}>
+            <button
+              type="button"
+              className={styles.wishTriggerBtn}
+              onClick={() => {
+                christmasAudio.playSelectChime();
+                setWishOpen(true);
+              }}
+            >
+              <Sparkles size={15} />
+              <span>Gửi điều ước ✨</span>
+            </button>
+          </div>
+
           <div
             className={`${styles.gestureHintRow} ${hintHidden ? styles.gestureHintHidden : ''}`}
             aria-hidden={hintHidden}
@@ -231,6 +250,11 @@ export default function MemoryWonderland({
           onPrev={handlePrevMemory}
           onNext={handleNextMemory}
         />
+      )}
+
+      {/* Christmas Wish Modal */}
+      {wishOpen && (
+        <WishModal guest={guest} onClose={() => setWishOpen(false)} />
       )}
     </div>
   );

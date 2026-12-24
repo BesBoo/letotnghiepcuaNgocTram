@@ -996,6 +996,209 @@
   right: 12px;
 }
 
+/* Wish trigger button positioned cleanly below the 3D sphere */
+.wishTriggerWrap {
+  pointer-events: auto;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.55rem;
+}
+
+.wishTriggerBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.62rem 1.55rem;
+  border-radius: 9999px;
+  font-family: var(--font-serif);
+  font-size: clamp(0.92rem, 2vw, 1.04rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #071c19;
+  background: linear-gradient(135deg, #fff4dc 0%, #e8c982 52%, #d4af59 100%);
+  border: 1px solid rgba(255, 244, 220, 0.8);
+  box-shadow:
+    0 8px 26px rgba(0, 0, 0, 0.4),
+    0 0 22px rgba(232, 201, 130, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s ease;
+}
+
+.wishTriggerBtn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.48),
+    0 0 32px rgba(232, 201, 130, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.wishTriggerBtn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.wishTriggerBtn:focus-visible {
+  outline: 2px solid #fff4dc;
+  outline-offset: 3px;
+}
+
+/* ---------- 7B. CHRISTMAS WISH MODAL ---------- */
+.wishCard {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 22px;
+  padding: clamp(1.4rem, 3.5vw, 2rem);
+  background: linear-gradient(155deg, rgba(16, 60, 50, 0.92) 0%, rgba(7, 28, 25, 0.96) 100%);
+  border: 1px solid rgba(232, 201, 130, 0.48);
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.74),
+    0 0 42px rgba(232, 201, 130, 0.16),
+    inset 0 1px 0 rgba(255, 244, 220, 0.24);
+  animation: viewerCardIn 0.36s var(--ease-out-expo);
+  color: #fff4dc;
+}
+
+.wishForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.wishHeader {
+  text-align: center;
+}
+
+.wishEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #e8c982;
+  margin-bottom: 0.35rem;
+}
+
+.wishTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 3.4vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #fff4dc;
+  margin: 0;
+}
+
+.wishSubtitle {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(220, 232, 239, 0.88);
+  margin: 0.25rem 0 0;
+}
+
+.wishTextarea {
+  width: 100%;
+  min-height: 132px;
+  padding: 0.95rem 1.05rem;
+  border-radius: 14px;
+  border: 1px solid rgba(232, 201, 130, 0.38);
+  background: rgba(4, 17, 15, 0.68);
+  color: #fff4dc;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wishTextarea::placeholder {
+  color: rgba(220, 232, 239, 0.56);
+  font-style: italic;
+}
+
+.wishTextarea:focus {
+  border-color: #e8c982;
+  box-shadow: 0 0 0 3px rgba(232, 201, 130, 0.2);
+}
+
+.wishHelper {
+  margin: -0.35rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: rgba(220, 232, 239, 0.68);
+  text-align: center;
+}
+
+.wishError {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(159, 36, 56, 0.28);
+  border: 1px solid rgba(217, 88, 110, 0.55);
+  color: #ffdce1;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+}
+
+.wishSubmitBtn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 9999px;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #071c19;
+  background: linear-gradient(135deg, #fff4dc 0%, #e8c982 52%, #d4af59 100%);
+  border: 1px solid rgba(255, 244, 220, 0.8);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-out-expo), opacity 0.2s ease, box-shadow 0.25s ease;
+}
+
+.wishSubmitBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.44), 0 0 24px rgba(232, 201, 130, 0.35);
+}
+
+.wishSubmitBtn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.wishSuccessBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.25rem;
+}
+
+.wishSuccessIcon {
+  color: #e8c982;
+  filter: drop-shadow(0 0 14px rgba(232, 201, 130, 0.45));
+}
+
+.wishSuccessActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+}
+
 /* ---------- 8. WEBGL FALLBACK ---------- */
 .webglFallback {
   position: absolute;
