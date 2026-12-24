@@ -91,7 +91,7 @@ export default function WishModal({ guest, onClose }: WishModalProps) {
         {isSent ? (
           <div className={styles.wishSuccessBox}>
             <CheckCircle2 size={44} className={styles.wishSuccessIcon} />
-            <h3 className={styles.wishTitle}>Điều ước đã được gửi đi ✨</h3>
+            <h3 className={styles.wishTitle}>Điều ước đã được gửi đi </h3>
             <p className={styles.wishSubtitle}>
               Mong mọi điều tốt đẹp nhất sẽ sớm đến với bi trong mùa Giáng Sinh này ♡
             </p>
@@ -132,14 +132,14 @@ export default function WishModal({ guest, onClose }: WishModalProps) {
                 setWish(e.target.value);
                 if (error) setError(null);
               }}
-              placeholder="Viết điều ước Giáng Sinh của bi ở đây nhé"
+              placeholder="Viết điều ước Giáng Sinh của bi ở đây nhé, điều ước này sẽ được giữ bí mật chỉ riêng bi biết thôi nên yên tâm nhé ♡"
               aria-label="Điều ước Giáng Sinh"
               rows={5}
               disabled={isSubmitting}
             />
 
             <p className={styles.wishHelper}>
-              Điều ước sẽ được gửi đến người chuẩn bị món quà này.
+              Mong rằng điều ước sẽ trở thành như bi mong muốn.
             </p>
 
             {error && (
@@ -155,7 +155,7 @@ export default function WishModal({ guest, onClose }: WishModalProps) {
               disabled={isSubmitting}
             >
               <Send size={16} />
-              <span>{isSubmitting ? 'Đang gửi điều ước...' : 'Gửi điều ước ✨'}</span>
+              <span>{isSubmitting ? 'Đang gửi điều ước tới ông già noel...' : 'Gửi điều ước '}</span>
             </button>
           </form>
         )}
