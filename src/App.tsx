@@ -46,7 +46,7 @@ export default function App() {
       {/* Background Music Player: automatically switches between Christmas & graduation tracks */}
       {config.music?.enabled && (
         <MusicPlayer
-          src={christmasActive ? '/music_background_christmas.mp3' : config.music.src}
+          src={christmasActive ? '/music_background_christmas_2.mp3' : config.music.src}
           volume={config.music.volume ?? 0.6}
           envelopeOpened={envelopeOpened}
           theme={christmasActive ? 'christmas' : 'default'}
