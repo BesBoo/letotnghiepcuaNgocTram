@@ -38,6 +38,7 @@ export default function App() {
     <>
       {/* Christmas Opening Experience: 2s dark screen -> Ornament Intro -> Wonderland */}
       <ChristmasExperience
+        guest={guest}
         introDelayMs={2000}
         onActiveChange={setChristmasActive}
       />

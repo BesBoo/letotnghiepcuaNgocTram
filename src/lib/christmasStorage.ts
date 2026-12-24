@@ -3,6 +3,7 @@ import type { ChristmasMemory } from '../data/christmasMemories';
 
 const IMAGE_EXT_REGEX = /\.(jpe?g|png|webp|gif|avif)$/i;
 export const MEMORIES_BUCKET = 'memories';
+export const CHRISTMAS_SUBFOLDER = 'christmas';
 
 function toReadableDate(iso?: string | null): string | undefined {
   if (!iso) return undefined;
@@ -12,15 +13,19 @@ function toReadableDate(iso?: string | null): string | undefined {
 }
 
 /**
- * Recursively lists image files inside a Supabase Storage bucket (default: `memories`).
- * Works whether files are placed directly at the bucket root OR inside subfolders
- * (e.g. `memories/christmas/photo-01.jpg`).
+ * Loads image files from Supabase Storage bucket `memories`.
+ *
+ * Priority:
+ * 1. Scans `memories/christmas/` first so only curated Christmas memories appear on
+ *    the 3D disco sphere (without mixing in graduation stickers/assets from bucket root).
+ * 2. If `christmas/` is empty, falls back to scanning the `memories/` bucket recursively.
  *
  * Requires a public SELECT policy on `storage.objects` for `bucket_id = 'memories'`.
- * Falls back gracefully to an empty array so callers can use local fallback photos.
+ * Returns `[]` gracefully on error/empty so callers can fall back to local placeholder photos.
  */
 export async function fetchSupabaseMemories(
   bucket: string = MEMORIES_BUCKET,
+  preferredSubfolder: string = CHRISTMAS_SUBFOLDER,
   maxDepth = 2
 ): Promise<ChristmasMemory[]> {
   if (!isSupabaseConfigured || !supabase) {
@@ -28,9 +33,8 @@ export async function fetchSupabaseMemories(
   }
 
   const client = supabase;
-  const results: ChristmasMemory[] = [];
 
-  async function scanFolder(prefix: string, depth: number): Promise<void> {
+  async function scanFolder(prefix: string, depth: number, out: ChristmasMemory[]): Promise<void> {
     if (depth > maxDepth) return;
 
     const { data, error } = await client.storage.from(bucket).list(prefix, {
@@ -50,7 +54,7 @@ export async function fetchSupabaseMemories(
       const fullPath = prefix ? `${prefix}/${item.name}` : item.name;
       // Supabase Storage represents folders as entries with `id === null`
       if (item.id === null) {
-        subfolderPromises.push(scanFolder(fullPath, depth + 1));
+        subfolderPromises.push(scanFolder(fullPath, depth + 1, out));
         continue;
       }
 
@@ -59,7 +63,7 @@ export async function fetchSupabaseMemories(
       const { data: pubData } = client.storage.from(bucket).getPublicUrl(fullPath);
       if (!pubData?.publicUrl) continue;
 
-      results.push({
+      out.push({
         id: `sb-${fullPath}`,
         src: pubData.publicUrl,
         date: toReadableDate(item.created_at),
@@ -74,11 +78,19 @@ export async function fetchSupabaseMemories(
   }
 
   try {
-    await scanFolder('', 0);
+    if (preferredSubfolder) {
+      const christmasResults: ChristmasMemory[] = [];
+      await scanFolder(preferredSubfolder, 0, christmasResults);
+      if (christmasResults.length > 0) {
+        return christmasResults;
+      }
+    }
+
+    const fallbackResults: ChristmasMemory[] = [];
+    await scanFolder('', 0, fallbackResults);
+    return fallbackResults;
   } catch (err) {
     console.warn('[ChristmasMemories] Không thể tải danh sách ảnh từ Supabase:', err);
     return [];
   }
-
-  return results;
 }

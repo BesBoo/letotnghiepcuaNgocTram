@@ -1,16 +1,19 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import ChristmasTransition from './ChristmasTransition';
 import MemoryWonderland from './MemoryWonderland';
 import { christmasAudio } from './ChristmasAudioController';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { fetchSupabaseMemories } from '../../lib/christmasStorage';
+import type { Guest } from '../../lib/supabase';
 import { CHRISTMAS_MEMORIES, type ChristmasMemory } from '../../data/christmasMemories';
 import styles from './Christmas.module.css';
 
 type Stage = 'blackout' | 'transition' | 'wonderland' | 'closed';
 
 interface ChristmasExperienceProps {
+  /** Personalized guest info (if opened via ?to=<slug>) */
+  guest?: Guest;
   /** Delay (ms) on the dark opening backdrop before the ornament intro begins */
   introDelayMs?: number;
   /** Notifies parent when the fullscreen Christmas overlay is active vs closed */
@@ -26,6 +29,7 @@ function detectLowPerfDevice(): boolean {
 }
 
 export default function ChristmasExperience({
+  guest,
   introDelayMs = 2000,
   onActiveChange,
 }: ChristmasExperienceProps) {
@@ -34,6 +38,7 @@ export default function ChristmasExperience({
   const [muted, setMuted] = useState(false);
   const [lowPerf, setLowPerf] = useState<boolean>(() => detectLowPerfDevice());
   const [memories, setMemories] = useState<ChristmasMemory[]>(CHRISTMAS_MEMORIES);
+  const hasSentOpenEmailRef = useRef(false);
 
   const isActive = stage !== 'closed';
 
@@ -85,7 +90,30 @@ export default function ChristmasExperience({
   const handleEnterWonderland = useCallback(() => {
     christmasAudio.unlock();
     setStage('wonderland');
-  }, []);
+
+    // Notify ONLY tranduyduc9679@gmail.com once per visit when "Discover Our Memories" is clicked
+    if (!hasSentOpenEmailRef.current) {
+      hasSentOpenEmailRef.current = true;
+      const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+      const screenInfo =
+        typeof window !== 'undefined' ? `${window.innerWidth}×${window.innerHeight}` : '';
+      const device = `${isMobile ? 'Mobile' : 'Desktop'}${screenInfo ? ` (${screenInfo})` : ''}`;
+
+      void fetch('/api/christmas-open', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        keepalive: true,
+        body: JSON.stringify({
+          guestName: guest?.name || '',
+          slug: guest?.slug || '',
+          pageUrl: typeof window !== 'undefined' ? window.location.href : '',
+          device,
+        }),
+      }).catch(() => {
+        // Silent fail so the user experience is never interrupted
+      });
+    }
+  }, [guest?.name, guest?.slug]);
 
   const handleReplayIntro = useCallback(() => {
     christmasAudio.unlock();
