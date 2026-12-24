@@ -96,6 +96,27 @@
   }
 }
 
+/* Subtle Champagne Gold & Midnight Emerald skin while inside Christmas experience */
+.christmasTheme {
+  background: rgba(7, 28, 25, 0.72);
+  border-color: rgba(232, 201, 130, 0.58);
+  color: #e8c982;
+  box-shadow:
+    0 6px 22px rgba(0, 0, 0, 0.42),
+    0 0 18px rgba(232, 201, 130, 0.18);
+}
+
+.christmasTheme:hover {
+  border-color: rgba(255, 244, 220, 0.9);
+  box-shadow:
+    0 8px 26px rgba(0, 0, 0, 0.5),
+    0 0 24px rgba(232, 201, 130, 0.34);
+}
+
+.christmasTheme .waveBar {
+  background-color: #e8c982;
+}
+
 /* Responsive adjustment for small phones */
 @media (max-width: 480px) {
   .musicButton {

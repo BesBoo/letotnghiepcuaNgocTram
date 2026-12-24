@@ -7,6 +7,7 @@ interface MusicPlayerProps {
   volume?: number;
   autoPlayOnInteract?: boolean;
   envelopeOpened?: boolean;
+  theme?: 'default' | 'christmas';
 }
 
 export default function MusicPlayer({
@@ -14,6 +15,7 @@ export default function MusicPlayer({
   volume = 0.6,
   autoPlayOnInteract = true,
   envelopeOpened = false,
+  theme = 'default',
 }: MusicPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   // Default to active (true) so the UI immediately indicates music is enabled
@@ -40,10 +42,20 @@ export default function MusicPlayer({
     }
   }, [userMuted, volume]);
 
-  // Attempt autoplay immediately on mount
+  // Attempt autoplay on mount and smoothly switch track when `src` changes
   useEffect(() => {
+    if (!audioRef.current) return;
+    if (userMuted) {
+      audioRef.current.pause();
+      return;
+    }
+    try {
+      audioRef.current.currentTime = 0;
+    } catch {
+      // Ignore InvalidStateError before new track metadata is ready on Safari/iOS
+    }
     playAudio();
-  }, [playAudio]);
+  }, [src, userMuted, playAudio]);
 
   // Trigger when envelopeOpened transitions to true
   useEffect(() => {
@@ -118,7 +130,9 @@ export default function MusicPlayer({
 
       <button
         type="button"
-        className={`${styles.musicButton} ${isVisuallyActive ? styles.isPlaying : styles.isPaused}`}
+        className={`${styles.musicButton} ${
+          theme === 'christmas' ? styles.christmasTheme : ''
+        } ${isVisuallyActive ? styles.isPlaying : styles.isPaused}`}
         onClick={togglePlay}
         title={isVisuallyActive ? 'Tạm dừng nhạc nền' : 'Bật nhạc nền'}
         aria-label={isVisuallyActive ? 'Tạm dừng nhạc nền' : 'Bật nhạc nền'}
