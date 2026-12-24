@@ -57,60 +57,61 @@ export const CHRISTMAS_CONFIG = {
  * =====================================================================
  */
 export const CHRISTMAS_MEMORIES: ChristmasMemory[] = [
-  // Development placeholder entries referencing existing local graduation photos.
-  // Replace or extend with your own photos inside public/christmas-memories/.
+  // Fallback public Supabase URLs (used only if storage.objects SELECT listing returns empty).
+  // Once the public SELECT policy is enabled on bucket `memories`, ALL images uploaded inside
+  // `memories/christmas/` are automatically loaded without editing this file.
   {
     id: 'memory-001',
-    src: '/assets/memories/memory-01.png',
+    src: 'https://agvvlhblinnizpwxduab.supabase.co/storage/v1/object/public/memories/memory-01.png',
     date: '2026-01-18',
     caption: 'A beautiful beginning',
     alt: 'Kỷ niệm 1',
   },
   {
     id: 'memory-002',
-    src: '/assets/memories/memory-02.png',
+    src: 'https://agvvlhblinnizpwxduab.supabase.co/storage/v1/object/public/memories/memory-02.png',
     date: '2026-02-14',
     caption: 'A moment worth keeping forever',
     alt: 'Kỷ niệm 2',
   },
   {
     id: 'memory-003',
-    src: '/assets/memories/memory-03.png',
+    src: 'https://agvvlhblinnizpwxduab.supabase.co/storage/v1/object/public/memories/memory-03.png',
     date: '2026-03-22',
     caption: 'Sunlit laughter & warm days',
     alt: 'Kỷ niệm 3',
   },
   {
     id: 'memory-004',
-    src: '/assets/memories/moment-01.png',
+    src: 'https://agvvlhblinnizpwxduab.supabase.co/storage/v1/object/public/memories/moment-01.png',
     date: '2026-05-09',
     caption: 'Little moments that became everything',
     alt: 'Kỷ niệm 4',
   },
   {
     id: 'memory-005',
-    src: '/assets/memories/moment-02.png',
+    src: 'https://agvvlhblinnizpwxduab.supabase.co/storage/v1/object/public/memories/moment-02.png',
     date: '2026-06-27',
     caption: 'Golden hours with favorite people',
     alt: 'Kỷ niệm 5',
   },
   {
     id: 'memory-006',
-    src: '/assets/memories/moment-03.jpg',
+    src: 'https://agvvlhblinnizpwxduab.supabase.co/storage/v1/object/public/memories/moment-03.jpg',
     date: '2026-08-15',
     caption: 'Stories written in smiles',
     alt: 'Kỷ niệm 6',
   },
   {
     id: 'memory-007',
-    src: '/assets/memories/moment-04.jpg',
+    src: 'https://agvvlhblinnizpwxduab.supabase.co/storage/v1/object/public/memories/moment-04.jpg',
     date: '2026-10-03',
     caption: 'Thank you for every memory',
     alt: 'Kỷ niệm 7',
   },
   {
     id: 'memory-008',
-    src: '/assets/memories/moment-05.png',
+    src: 'https://agvvlhblinnizpwxduab.supabase.co/storage/v1/object/public/memories/moment-05.png',
     date: '2026-11-07',
     caption: 'The brightest chapter of our year',
     alt: 'Kỷ niệm 8',
