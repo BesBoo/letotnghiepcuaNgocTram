@@ -214,7 +214,7 @@ export default function MemoryWonderland({
               }}
             >
               <Sparkles size={15} />
-              <span>Gửi điều ước ✨</span>
+              <span>Điều ước Giáng Sinh</span>
             </button>
           </div>
 
