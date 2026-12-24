@@ -152,3 +152,13 @@ SET
 -- Kiểm tra lại danh sách khách mời và link đã tự động sinh
 SELECT id, slug, name, greeting, url, custom_message, has_opened, rsvp_status FROM guests ORDER BY id ASC;
 
+-- ==========================================================
+-- 6. POLICY CHO SUPABASE STORAGE BUCKET "memories"
+-- Cho phép website tự động đọc danh sách ảnh để hiển thị
+-- trên Quả cầu Disco 3D (Christmas Memory Wonderland)
+-- ==========================================================
+DROP POLICY IF EXISTS "Cho phép đọc danh sách ảnh memories" ON storage.objects;
+CREATE POLICY "Cho phép đọc danh sách ảnh memories"
+ON storage.objects FOR SELECT
+USING (bucket_id = 'memories');
+

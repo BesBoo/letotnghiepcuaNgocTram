@@ -8,10 +8,12 @@ import InvitationSection from './sections/InvitationSection';
 import GallerySection from './sections/GallerySection';
 import ClosingSection from './sections/ClosingSection';
 import MusicPlayer from './components/MusicPlayer/MusicPlayer';
+import ChristmasExperience from './components/Christmas/ChristmasExperience';
 import config from './invitation.config';
 
 export default function App() {
   const { guest, markOpened, submitRSVP } = useGuest();
+  const [christmasActive, setChristmasActive] = useState(true);
   const [envelopeOpened, setEnvelopeOpened] = useState(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
@@ -34,6 +36,12 @@ export default function App() {
 
   return (
     <>
+      {/* Christmas Opening Experience: 2s dark screen -> Ornament Intro -> Wonderland */}
+      <ChristmasExperience
+        introDelayMs={2000}
+        onActiveChange={setChristmasActive}
+      />
+
       {/* Background Music Player */}
       {config.music?.enabled && (
         <MusicPlayer
@@ -43,14 +51,14 @@ export default function App() {
         />
       )}
 
-      {/* Reading Progress Bar - only visible after envelope opens */}
-      {envelopeOpened && <ReadingProgress />}
+      {/* Reading Progress Bar - only visible after envelope opens & Christmas is closed */}
+      {!christmasActive && envelopeOpened && <ReadingProgress />}
 
-      {/* Floating Petals - always active, gentle falling blossom animation */}
-      <PetalField count={12} active={true} />
+      {/* Floating Petals - active when viewing the graduation invitation */}
+      <PetalField count={12} active={!christmasActive} />
 
-      {/* Scene 1 & 2: Envelope */}
-      {!envelopeOpened && (
+      {/* Scene 1 & 2: Envelope (hidden behind Christmas experience until user clicks Quay lại) */}
+      {!christmasActive && !envelopeOpened && (
         <EnvelopeScene
           onOpen={handleEnvelopeOpen}
           guest={guest}
@@ -58,13 +66,13 @@ export default function App() {
         />
       )}
 
-      {/* Main content - revealed after envelope opens */}
+      {/* Main content - untouched original graduation invitation */}
       <main
         style={{
-          opacity: envelopeOpened ? 1 : 0,
+          opacity: !christmasActive && envelopeOpened ? 1 : 0,
           transform: envelopeOpened ? 'translateY(0)' : 'translateY(30px)',
           transition: 'opacity 1s var(--ease-out-expo) 0.3s, transform 1s var(--ease-out-expo) 0.3s',
-          visibility: envelopeOpened ? 'visible' : 'hidden',
+          visibility: !christmasActive && envelopeOpened ? 'visible' : 'hidden',
         }}
       >
         {/* 1. Thiệp mời tốt nghiệp */}
